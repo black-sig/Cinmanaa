@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تثبيت سينمانا | Cinemana</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+        :root {
+            --gold: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --gold-solid: #bf953f;
+            --silver: linear-gradient(45deg, #757575, #e0e0e0, #9e9e9e, #bdbdbd);
+            --red: #ff3b3b;
+            --glass: rgba(15, 15, 15, 0.75);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+
+        body {
+            background-color: #030303;
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            perspective: 1200px;
+        }
+
+        /* خلفية النجوم المتحركة */
+        #space-canvas {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+        }
+
+        /* الحاوية الزجاجية ثلاثية الأبعاد */
+        .glass-card {
+            position: relative;
+            z-index: 10;
+            width: 88%;
+            max-width: 390px;
+            background: var(--glass);
+            border: 1px solid rgba(191, 149, 63, 0.25);
+            padding: 40px 25px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            transform-style: preserve-3d;
+            transform: rotateX(8deg);
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: rotateX(8deg) translateY(0); }
+            50% { transform: rotateX(4deg) translateY(-12px); }
+        }
+
+        /* الصورة الدائرية العائمة */
+        .user-avatar {
+            width: 95px;
+            height: 95px;
+            margin: -85px auto 25px;
+            border-radius: 50%;
+            border: 2px solid var(--gold-solid);
+            background: url('https://up6.cc/2026/03/17724870690081.jpeg') center/cover;
+            box-shadow: 0 0 25px rgba(191, 149, 63, 0.4);
+            transform: translateZ(60px);
+        }
+
+        h1 {
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 30px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            transform: translateZ(40px);
+        }
+
+        .desc {
+            font-size: 13.5px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 25px;
+            transform: translateZ(20px);
+        }
+
+        /* صندوق التنبيه التقني (الأحمر) */
+        .warning-zone {
+            background: rgba(255, 59, 59, 0.08);
+            border-right: 3px solid var(--red);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: right;
+            transform: translateZ(10px);
+        }
+
+        .warning-zone p {
+            font-size: 11.5px;
+            color: #ffcccc;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        /* زر التثبيت الذهبي الصغير */
+        .install-btn {
+            background: var(--gold);
+            color: #000;
+            border: none;
+            padding: 10px 35px;
+            font-size: 14px;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            transform: translateZ(50px);
+            box-shadow: 0 8px 15px rgba(191, 149, 63, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .install-btn:hover {
+            transform: translateZ(70px) scale(1.05);
+            filter: brightness(1.2);
+            box-shadow: 0 0 25px rgba(191, 149, 63, 0.5);
+        }
+
+        .install-btn:active { transform: scale(0.95); }
+
+    </style>
+</head>
+<body>
+
+    <canvas id="space-canvas"></canvas>
+
+    <div class="glass-card">
+        <div class="user-avatar"></div>
+
+        <h1>سينمانا</h1>
+        
+        <p class="desc">
+            تطبيق <b>سينمانا</b> هو وجهتك الأولى لمشاهدة أحدث الأفلام والمسلسلات بجودة عالية. انقر على الزر أدناه لبدء عملية التثبيت الآمنة. بعد الانتهاء، سيتم توجيهك تلقائياً إلى قناتنا على تلجرام للحصول على الدعم.
+        </p>
+
+        <div class="warning-zone">
+            <p>ملاحظة: التطبيق موقع بشهادة مؤقتة وقد يتوقف في أي وقت. تأكد من متابعة القناة للحصول على التحديثات المستمرة.</p>
+        </div>
+
+        <button class="install-btn" onclick="startFlow()">تثبيت الآن</button>
+    </div>
+
+    <script>
+        // الروابط المدمجة
+        const PLIST_LINK = "itms-services://?action=download-manifest&url=https%3A%2F%2Fgithub.com%2Fblack-sig%2FSoon%2Freleases%2Fdownload%2FV1%2Fmanifest_1773687818113_cinmanaa0.plist";
+        const TELEGRAM_URL = "https://t.me/hl00ss";
+
+        function startFlow() {
+            // تشغيل رابط التثبيت لنظام iOS
+            window.location.href = PLIST_LINK;
+            
+            // التحويل لقناة التلجرام بعد 3 ثواني (ليتمكن المستخدم من رؤية رسالة "تثبيت" الخاصة بـ iOS)
+            setTimeout(() => {
+                window.location.href = TELEGRAM_URL;
+            }, 3000);
+        }
+
+        // محرك خلفية النجوم (Starfield)
+        const canvas = document.getElementById('space-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+
+        function init() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            stars = [];
+            for (let i = 0; i < 150; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    z: Math.random() * canvas.width
+                });
+            }
+        }
+
+        function draw() {
+            ctx.fillStyle = "#030303";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "white";
+            stars.forEach(s => {
+                let x = (s.x - canvas.width / 2) * (canvas.width / s.z) + canvas.width / 2;
+                let y = (s.y - canvas.height / 2) * (canvas.width / s.z) + canvas.height / 2;
+                let size = (1 - s.z / canvas.width) * 3;
+                ctx.beginPath();
+                ctx.arc(x, y, size, 0, Math.PI * 2);
+                ctx.fill();
+                s.z -= 2;
+                if (s.z <= 0) s.z = canvas.width;
+            });
+            requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', init);
+        init();
+        draw();
+    </script>
+</body>
+</html>
